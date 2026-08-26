@@ -5,6 +5,8 @@ from decouple import config, Csv
 import dj_database_url
 
 
+
+
 # =========================================================
 # BASE CONFIGURATION
 # =========================================================
@@ -122,21 +124,32 @@ TEMPLATES = [
     },
 ]
 
-
 # =========================================================
-# DATABASE - POSTGRESQL
+# DATABASE
 # =========================================================
 
-import dj_database_url
+DATABASE_URL = config("DATABASE_URL", default="")
 
-DATABASES = {
-    "default": dj_database_url.config(
-        default=config("DATABASE_URL"),
-        conn_max_age=600,
-        conn_health_checks=True,
-        ssl_require=True,
-    )
-}
+if DATABASE_URL:
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=not DEBUG,
+        )
+    }
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": config("DB_NAME"),
+            "USER": config("DB_USER"),
+            "PASSWORD": config("DB_PASSWORD"),
+            "HOST": config("DB_HOST", default="localhost"),
+            "PORT": config("DB_PORT", default="5432"),
+        }
+    }
+
 
 # =========================================================
 # CUSTOM USER MODEL
