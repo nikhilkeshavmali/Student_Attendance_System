@@ -124,74 +124,19 @@ TEMPLATES = [
 
 
 # =========================================================
-# DATABASE
-# =========================================================
-#
-# LOCAL:
-#
-# DB_NAME
-# DB_USER
-# DB_PASSWORD
-# DB_HOST
-# DB_PORT
-#
-# RENDER:
-#
-# DATABASE_URL
-#
-# Render DATABASE_URL takes priority.
+# DATABASE - POSTGRESQL
 # =========================================================
 
-DATABASE_URL = config(
-    "DATABASE_URL",
-    default="",
-)
+import dj_database_url
 
-
-if DATABASE_URL:
-
-    # Production / Render PostgreSQL
-
-    DATABASES = {
-        "default": dj_database_url.parse(
-            DATABASE_URL,
-            conn_max_age=600,
-            conn_health_checks=True,
-        )
-    }
-
-else:
-
-    # Local PostgreSQL
-
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.postgresql",
-
-            "NAME": config(
-                "DB_NAME",
-            ),
-
-            "USER": config(
-                "DB_USER",
-            ),
-
-            "PASSWORD": config(
-                "DB_PASSWORD",
-            ),
-
-            "HOST": config(
-                "DB_HOST",
-                default="localhost",
-            ),
-
-            "PORT": config(
-                "DB_PORT",
-                default="5432",
-            ),
-        }
-    }
-
+DATABASES = {
+    "default": dj_database_url.config(
+        default=config("DATABASE_URL"),
+        conn_max_age=600,
+        conn_health_checks=True,
+        ssl_require=True,
+    )
+}
 
 # =========================================================
 # CUSTOM USER MODEL
