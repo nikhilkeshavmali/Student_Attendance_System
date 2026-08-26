@@ -18,7 +18,7 @@
 //    setError("");
 //    setLoading(true);
 //    try {
-//      const res = await client.post("/token/", { username, password });
+//      const res = await client.post("api/token/", { username, password });
 //      await AsyncStorage.setItem("access_token", res.data.access);
 //      await AsyncStorage.setItem("refresh_token", res.data.refresh);
 //
@@ -128,7 +128,7 @@ export default function LoginScreen({ navigation }) {
     setError("");
     setLoading(true);
     try {
-      const res = await client.post("/token/", { username, password });
+      const res = await client.post("api/token/", { username, password });
       await AsyncStorage.setItem("access_token", res.data.access);
       await AsyncStorage.setItem("refresh_token", res.data.refresh);
 
